@@ -18,7 +18,7 @@ The notebook cleans the data, builds new measures such as depreciation percentag
 | Part 4A | Standard charts: 6 Matplotlib, 6 Seaborn, pair plot, extra-column charts, 4 interactive Plotly charts |
 | Part 4B | 5 business analyses with 15 charts and insights |
 | Part 4C | Final dashboard combining all 15 charts |
-| Part 5 | Summary of findings, recommendations, next steps and interview questions |
+
 
 **The 5 analyses**
 
