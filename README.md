@@ -4,17 +4,17 @@ A Python data analytics project that studies how cars lose value, what they cost
 
 ## Description
 
-Car buyers often compare only the showroom price and overlook depreciation and maintenance. This project analyses **2,060 car records with 31 columns** using pandas, NumPy, Matplotlib, Seaborn and Plotly in Google Colab.
+Car buyers often compare only the showroom price and overlook depreciation and maintenance. This project analyses 2,060 car records with 31 columns using pandas, NumPy, Matplotlib, Seaborn and Plotly in Google Colab.
 
-It covers data cleaning, exploratory analysis, **5 analyses with 15 charts**, a simple resale price prediction, sell-or-keep advice and two dashboards.
+It covers data cleaning, exploratory analysis, 5 insight sets with 15 charts, a simple resale price prediction, sell-or-keep advice and an insights dashboard.
 
-### Objectives
+## Objectives
 
-1. **Depreciation and resale value:** which brands and models keep their value best
-2. **Imported vs local cars:** depreciation, spare parts and maintenance across Made in India, CKD and CBU cars
-3. **Total cost of ownership:** purchase price against 5-year ownership cost
-4. **Fuel type and usage:** fuel type share, running cost and effect of kilometres driven
-5. **Resale price drivers:** new price, age, kilometres, owner type and popularity
+- **Depreciation and resale value:** which brands and models keep their value best
+- **Imported vs local cars:** depreciation, spare parts and maintenance across Made in India, CKD and CBU cars
+- **Total cost of ownership:** purchase price against 5-year ownership cost
+- **Fuel type and usage:** fuel type share, running cost and effect of kilometres driven
+- **Resale price drivers:** new price, age, kilometres, owner type and popularity
 
 ## Dataset
 
@@ -40,63 +40,65 @@ It covers data cleaning, exploratory analysis, **5 analyses with 15 charts**, a 
 | Step | What it covers |
 |---|---|
 | 1. Data overview | head, info, shape, dtypes, describe, missing values |
-| 2. Pre-processing | Cleaning, type conversion, derived columns, filtering, aggregation |
+| 2. Pre-processing | Cleaning, type conversion, derived columns, outlier check, log transformation, filtering, aggregation |
 | 3. EDA | Value counts, correlation, groupby, pivot table, statistics, skewness, kurtosis |
-| 4. Visualization | Matplotlib, Seaborn, pair plot and interactive Plotly charts |
-| 5. Business analysis | 5 analyses with 15 charts, combined into one dashboard |
-| 6. Prediction and advice | Price estimate, value forecast, sell-or-keep, best cars under 10 lakh |
-| 7. Final dashboard | Descriptive, diagnostic, predictive and prescriptive views |
+| 4. Visualization | Univariate, bivariate and multivariate charts with interpretation |
+| 5. Analysis types | Descriptive, diagnostic, predictive and prescriptive |
+| 6. Insights | 5 insight sets with 15 charts, combined into one dashboard |
 
 ## Data Cleaning
 
-* Removed 60 duplicate rows (2,060 to 2,000)
-* Converted numbers stored as text into numeric columns
-* Removed extra spaces from text, reducing 22 brand spellings to 16 brands
-* Restored `None` in `Accident_History`, which pandas had read as missing
-* Filled missing values with the median (numeric) or mode (text)
-* Removed 7 cars with resale price above new price, leaving **1,993 rows**
+- Removed 60 duplicate rows (2,060 to 2,000)
+- Removed 60 rows without a resale price, leaving 1,940 rows
+- Converted numbers stored as text into numeric columns
+- Removed extra spaces from text, giving 16 clean brand names
+- Restored `None` in Accident_History, which pandas had read as missing
+- Filled other missing values with the median (numeric) or mode (text)
+- Set Engine_CC to 0 for electric cars
+- Counted outliers with the IQR method and kept them as valid records
+- Applied a log transform to resale price (skewness 3.08 to 0.80)
 
-**New columns:** `Car_Age`, `Depreciation_Pct`, `Yearly_Depreciation_Pct`, `Ownership_Cost_5yr_Lakh`, `Parts_to_Price_Ratio`, `Kms_Per_Year`, `Maintenance_per_1000km`
+New columns: Car_Age, Depreciation_Pct, Yearly_Depreciation_Pct, Ownership_Cost_5yr_Lakh, Parts_to_Price_Ratio, Kms_Per_Year, Maintenance_per_1000km, Resale_Log
 
-`Ownership_Cost_5yr_Lakh` is calculated as the value lost so far plus 5 years of maintenance. Fuel and insurance are not included.
+Ownership_Cost_5yr_Lakh is the value lost so far plus 5 years of maintenance. Fuel and insurance are not included.
 
 ## Key Findings
 
-* The average car is 4.7 years old, has run 51,723 km and has lost 42.3% of its new price.
-* Audi loses value fastest (13.6% a year). Toyota (8.2%) and Maruti Suzuki (8.8%) lose the least.
-* CBU and CKD cars lose about 48% to 49% of their value, against 39.9% for Made in India cars. Their spare parts cost about 2.6 to 3 times more.
-* Electric cars have about 78% lower fuel cost per 100 km than petrol, and about 22% lower maintenance per 1,000 km.
-* New price is the strongest driver of resale price (correlation 0.84).
-* The median resale price of first-owner cars is about 27% higher than that of second-owner cars.
-* Popularity has almost no link with depreciation (correlation -0.07).
+- The average car is 4.7 years old, has run 51,854 km and has lost 42.3% of its new price.
+- Jaguar Land Rover loses value fastest (12.7% a year), followed by Audi (12.5%). Toyota (8.2%) and Maruti Suzuki (8.9%) lose the least.
+- CBU and CKD cars lose about 48% to 49% of their value, against 40.0% for Made in India cars. Their spare parts cost about 2.6 to 3 times more.
+- Luxury cars lose 53.8% of their value, against 39.1% for Economy cars.
+- Electric cars have about 78% lower fuel cost per 100 km than petrol, and about 21% lower median maintenance per 1,000 km.
+- New price has the strongest link with resale price (correlation 0.85).
+- The median resale price of first-owner cars is about 33% higher than that of second-owner cars.
+- Popularity has almost no link with depreciation (correlation -0.06).
 
 ## Prediction and Recommendations
 
 The price estimate uses the average depreciation for each segment and car age, learned from 80% of the data and tested on the other 20%.
 
-* Average error: 0.91 lakh
-* Median error: 0.46 lakh
+- **Average error:** 0.88 lakh
 
 | Segment | Value of a 10 lakh car after 3 years | Advice at 3 years |
 |---|---|---|
-| Economy | 6.89 lakh | Keep 1 more year |
-| Mid | 6.67 lakh | Keep 1 more year |
-| Premium | 6.15 lakh | Sell now |
-| Luxury | 5.61 lakh | Sell now |
+| Economy | 6.91 lakh | Keep 1 more year |
+| Mid | 6.82 lakh | Keep 1 more year |
+| Premium | 6.35 lakh | Sell now |
+| Luxury | 5.74 lakh | Sell now |
 
-"Sell now" means the car is expected to lose more than 12% of its value in the next year.
+"Sell now" means the car is expected to lose more than 12% of its value in the next year. The 12% limit is an assumption, and Mid (11.95%) is very close to it.
 
-**Lowest 5-year cost among models under 10 lakh:** Brezza, Baleno, Swift, Dzire and Ertiga.
+Lowest 5-year cost among models under 10 lakh: Brezza, Swift, Baleno, Dzire and Ertiga.
 
-> This is a simulated dataset, so the results show the method and are not real market advice.
+This is a synthetic dataset, so the results show the method and are not real market advice.
 
 ## Getting Started
 
 ### Dependencies
 
-* Google Colab, or Python 3.9+ with Jupyter Notebook
-* `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `openpyxl`
-* Internet connection (the dataset is read from GitHub)
+- Google Colab, or Python 3.9+ with Jupyter Notebook
+- pandas, numpy, matplotlib, seaborn, plotly, openpyxl
+- Internet connection (the dataset is read from GitHub)
 
 ### Installing
 
@@ -109,31 +111,33 @@ Google Colab usually has these libraries already installed.
 
 ### Executing Program
 
-1. Open the project notebook (`.ipynb`) in [Google Colab](https://colab.research.google.com) or Jupyter.
+1. Open the project notebook (.ipynb) in [Google Colab](https://colab.research.google.com/) or Jupyter.
 2. Select **Runtime > Run all** (Colab) or **Run > Run All Cells** (Jupyter).
-3. The dashboards are saved as `car_ownership_dashboard.png` and `final_dashboard.png`.
+3. The insights dashboard is saved as `Automobile-Depreciation-Resale-Maintenance-Analytics.png`.
 
 ## Help
 
-* **`NameError: name 'chart_01' is not defined`:** run the chart function cells before the dashboard cells.
-* **`No module named 'google.colab'`:** outside Colab, delete the lines `from google.colab import files` and `files.download(...)`.
-* **`Missing optional dependency 'openpyxl'`:** run `pip install openpyxl`.
-* **Numbers look different:** restart the session and run all cells from the top.
+- `NameError: name 'chart_01' is not defined`: run the chart function cells before the dashboard cell.
+- `No module named 'google.colab'`: outside Colab, delete the lines `from google.colab import files` and `files.download(...)`.
+- `Missing optional dependency 'openpyxl'`: run `pip install openpyxl`.
+- Numbers look different: restart the session and run all cells from the top.
 
 ## Future Scope
 
-* Predict resale price with a regression model
-* Include fuel and insurance in the 5-year ownership cost
+- Use real and more recent market data
+- Predict resale price with a regression model
+- Include fuel and insurance in the 5-year ownership cost
+- Build an interactive dashboard
 
 ## Author
 
-**Aarthi** ([@aarthiangel1705-ask](https://github.com/aarthiangel1705-ask))
+Aarthi ([@aarthiangel1705-ask](https://github.com/aarthiangel1705-ask))
 
 ## Version History
 
-* 0.1: Initial release
+- 0.1: Initial release
 
 ## Acknowledgments
 
-* Vehicle Dataset from CarDekho (Kaggle), used as a real-world reference
-* [awesome-readme](https://github.com/matiassingers/awesome-readme) for README ideas
+- Vehicle Dataset from CarDekho (Kaggle), used as a real-world reference
+- [awesome-readme](https://github.com/matiassingers/awesome-readme) for README ideas
