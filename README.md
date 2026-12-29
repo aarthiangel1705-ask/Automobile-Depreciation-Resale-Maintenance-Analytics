@@ -1,12 +1,27 @@
+
 # Automobile Depreciation, Resale & Maintenance Analytics
 
 A Python data analytics project that studies how cars lose value, what they cost to keep, and how import type, fuel type and ownership history affect this.
+
+## Dashboard
+
+![Power BI dashboard](dashboard.png)
+
+## Project Files
+
+| File | What it is |
+|---|---|
+| `MAIN_PROJECT_ Automobile-Depreciation-Resale-Maintenance-Analytics.ipynb` | Python analysis notebook |
+| `Automobile Depreciation, Resale & Maintenance Analytics ().xlsx` | Raw dataset (used by the notebook) |
+| `Automobile_Depreciation_Resale_Maintenance_Analytics.csv` | Raw dataset in CSV |
+| `main project ppi.pbix` / `.pdf` | Power BI dashboard and its PDF export |
+| `Automobile_Analytics_Project_Report.docx` | Project report |
 
 ## Description
 
 Car buyers often compare only the showroom price and overlook depreciation and maintenance. This project analyses 2,060 car records with 31 columns using pandas, NumPy, Matplotlib, Seaborn and Plotly in Google Colab.
 
-It covers data cleaning, exploratory analysis, 5 insight sets with 15 charts, a simple resale price prediction, sell-or-keep advice and an insights dashboard.
+It covers data cleaning, exploratory analysis, 5 insight sets with 15 charts, a simple resale price prediction, sell-or-keep advice an insights dashboard and a one-page Power BI dashboard.
 
 ## Objectives
 
@@ -24,7 +39,7 @@ It covers data cleaning, exploratory analysis, 5 insight sets with 15 charts, a 
 | Format | Excel (.xlsx) |
 | Size | 2,060 records (including 60 duplicates), 31 columns |
 | Period | Manufactured 2012 to 2023, sold 2013 to 2026 |
-| Source | Synthetic dataset created for academic analysis |
+| Source | Simulated dataset prepared for academic analysis |
 | Real-world reference | Vehicle Dataset from CarDekho (Kaggle) |
 
 | Group | Columns |
@@ -90,7 +105,7 @@ The price estimate uses the average depreciation for each segment and car age, l
 
 Lowest 5-year cost among models under 10 lakh: Brezza, Swift, Baleno, Dzire and Ertiga.
 
-This is a synthetic dataset, so the results show the method and are not real market advice.
+The analysis is based on a simulated academic dataset, so the findings demonstrate the method and should not be used as market advice.
 
 ## Getting Started
 
@@ -98,6 +113,7 @@ This is a synthetic dataset, so the results show the method and are not real mar
 
 - Google Colab, or Python 3.9+ with Jupyter Notebook
 - pandas, numpy, matplotlib, seaborn, plotly, openpyxl
+- Power BI Desktop (to open the `.pbix` file)
 - Internet connection (the dataset is read from GitHub)
 
 ### Installing
@@ -124,10 +140,10 @@ Google Colab usually has these libraries already installed.
 
 ## Future Scope
 
-- Use real and more recent market data
-- Predict resale price with a regression model
-- Include fuel and insurance in the 5-year ownership cost
-- Build an interactive dashboard
+- Extend the analysis with larger and more recent market data from multiple sources
+- Apply regression and other machine learning models and compare their prediction error
+- Include fuel and insurance costs in the ownership cost calculation
+- Build a web app to estimate the resale value of a car
 
 ## Author
 
