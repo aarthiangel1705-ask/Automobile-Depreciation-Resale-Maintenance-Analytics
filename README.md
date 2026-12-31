@@ -105,7 +105,8 @@ The price estimate uses the average depreciation for each segment and car age, l
 
 Lowest 5-year cost among models under 10 lakh: Brezza, Swift, Baleno, Dzire and Ertiga.
 
-The analysis is based on a simulated academic dataset, so the findings demonstrate the method and should not be used as market advice.
+The analysis is based on a simulated academic dataset, so the findings demonstrate the method and should not be used as market advice.<img width="1305" height="735" alt="Screenshot 2026-12-29 030459" src="https://github.com/user-attachments/assets/f8e0b67a-dd7d-45c4-94eb-cce118a9f001" />
+
 
 ## Getting Started
 
